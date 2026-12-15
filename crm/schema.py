@@ -3,7 +3,6 @@ from graphene_django import DjangoObjectType
 from .models import Customer, Product, Order
 from django.db import transaction
 from django.core.exceptions import ValidationError
-from crm.schema import Query as CRMQuery, Mutation as CRMMutation
 import re
 from decimal import Decimal
 from crm.models import Product
@@ -168,25 +167,5 @@ class Mutation(graphene.ObjectType):
     create_order = CreateOrder.Field()
     update_low_stock_products = UpdateLowStockProducts.Field()
 
-class Query(CRMQuery, graphene.ObjectType):
-    pass
-
-class Mutation(CRMMutation, graphene.ObjectType):
-    pass
 
 schema = graphene.Schema(query=Query, mutation=Mutation)
-
-# GraphQL Types
-class CustomerType(DjangoObjectType):
-    class Meta:
-        model = Customer
-
-
-class ProductType(DjangoObjectType):
-    class Meta:
-        model = Product
-
-
-class OrderType(DjangoObjectType):
-    class Meta:
-        model = Order
